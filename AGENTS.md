@@ -8,6 +8,8 @@ These instructions apply to the `nightshift-official` plugin store and its desce
 - `ad-blocker/` contains the NightShift Ad Blocker manifest, script, stylesheet, and `AD-BLOCKER.md` implementation notes.
 - `interface-customization/plugin.json`, `plugin.js`, and `plugin.css` define NightShift Interface Customization.
 - `interface-customization/README.md` describes its compact-layout toggle and current availability.
+- `page-zoom/`, `night-pages/`, `quick-notes/`, `reader-mode/`, and `clean-link-copy/` each contain a manifest, `plugin.js`, `plugin.css`, and `README.md`.
+- `cookie-banner-hider/` contains a manifest, `plugin.js`, and `README.md`. Keep its selectors limited to consent-platform IDs and classes, and list each platform in its README, as with ad blocker selectors.
 - `README.md` is the user-facing store overview and explains the indexed layout and how to add a plugin.
 - `.gitignore` excludes local machine files, logs, environment files, and optional tool output.
 - `.gitattributes` normalizes text files to LF.

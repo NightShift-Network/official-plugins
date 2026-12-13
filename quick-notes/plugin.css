@@ -1,0 +1,58 @@
+/* Group plugin buttons beside Settings, which stays at the right edge. */
+.topbar:has(.nightshift-plugin-action) .brand { margin-right: auto; }
+.topbar:has(.nightshift-plugin-action) .settings-button { margin-left: 0; }
+
+.nightshift-quick-notes-toggle[aria-expanded="true"] { color: var(--lime, #b9f37c); }
+
+.nightshift-quick-notes-panel {
+  position: fixed;
+  right: 16px;
+  bottom: 52px;
+  z-index: 9;
+  display: grid;
+  gap: 8px;
+  width: min(320px, calc(100vw - 32px));
+  padding: 12px;
+  border: 1px solid var(--line, #2a2d29);
+  border-radius: 12px;
+  background: var(--panel, #171917);
+  box-shadow: 0 10px 32px #0007;
+}
+
+.nightshift-quick-notes-panel[hidden] { display: none; }
+
+.nightshift-quick-notes-panel textarea {
+  width: 100%;
+  height: min(240px, 35vh);
+  padding: 10px;
+  border: 1px solid var(--line, #2a2d29);
+  border-radius: 8px;
+  background: var(--bg, #101110);
+  color: var(--text, #e9ece6);
+  font: 13px/1.5 var(--font, sans-serif);
+  resize: none;
+}
+
+.nightshift-quick-notes-actions { display: flex; gap: 6px; }
+
+.nightshift-quick-notes-actions button {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line, #2a2d29);
+  border-radius: 7px;
+  background: var(--panel-2, #1c1f1c);
+  color: var(--text, #e9ece6);
+  font: 500 11px var(--font, sans-serif);
+  cursor: pointer;
+}
+
+.nightshift-quick-notes-actions button:hover { color: var(--lime, #b9f37c); }
+.nightshift-quick-notes-status { color: var(--soft, #a1a69e); font: 11px var(--font, sans-serif); }
+
+.nightshift-quick-notes-toggle:focus-visible,
+.nightshift-quick-notes-panel :focus-visible { outline: 2px solid var(--lime, #b9f37c); outline-offset: 1px; }
+
+@media (max-width: 768px), (pointer: coarse) and (max-width: 1024px) {
+  .nightshift-quick-notes-panel { bottom: 68px; }
+  .nightshift-quick-notes-panel textarea { font-size: 16px; }
+}

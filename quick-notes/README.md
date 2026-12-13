@@ -1,0 +1,5 @@
+# NightShift Quick Notes
+
+Adds a note button beside Settings that opens a scratchpad. Notes save as you type. **Add page link** appends the active website's title and address, **Copy all** copies the text, and **Clear** deletes it after confirmation. Escape closes the panel when focus is inside it.
+
+Notes are plain text in local storage under `nightshift-quick-notes` on the current device. Anyone using this browser profile can read them, so do not store passwords. They are kept when session-only history is on and after Clear browsing data, and are not part of NightShift's settings backup.

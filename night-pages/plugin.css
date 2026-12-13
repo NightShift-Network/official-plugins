@@ -1,0 +1,6 @@
+/* Group plugin buttons beside Settings, which stays at the right edge. */
+.topbar:has(.nightshift-plugin-action) .brand { margin-right: auto; }
+.topbar:has(.nightshift-plugin-action) .settings-button { margin-left: 0; }
+
+.nightshift-night-pages-toggle[aria-pressed="true"] { color: var(--lime, #b9f37c); }
+.nightshift-night-pages-toggle:focus-visible { outline: 2px solid var(--lime, #b9f37c); outline-offset: 1px; }

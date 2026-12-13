@@ -1,0 +1,8 @@
+{
+  "id": "nightshift-reader-mode",
+  "name": "NightShift Reader Mode",
+  "description": "Shows the active website's main article in a clean, themed reading view inside the page.",
+  "version": "1.0.0",
+  "script": "plugin.js",
+  "styles": ["plugin.css"]
+}

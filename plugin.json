@@ -1,4 +1,13 @@
 {
   "name": "Official NightShift Plugin Store",
-  "plugins": ["ad-blocker", "interface-customization"]
+  "plugins": [
+    "ad-blocker",
+    "interface-customization",
+    "page-zoom",
+    "night-pages",
+    "quick-notes",
+    "reader-mode",
+    "cookie-banner-hider",
+    "clean-link-copy"
+  ]
 }

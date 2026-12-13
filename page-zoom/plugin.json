@@ -1,0 +1,9 @@
+{
+  "id": "nightshift-page-zoom",
+  "name": "NightShift Page Zoom",
+  "description": "Zooms website content without resizing the browser controls, and remembers a level for each site on this device.",
+  "version": "1.0.0",
+  "settings": true,
+  "script": "plugin.js",
+  "styles": ["plugin.css"]
+}

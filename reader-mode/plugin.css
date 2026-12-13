@@ -1,0 +1,7 @@
+/* Group plugin buttons beside Settings, which stays at the right edge. */
+.topbar:has(.nightshift-plugin-action) .brand { margin-right: auto; }
+.topbar:has(.nightshift-plugin-action) .settings-button { margin-left: 0; }
+
+.nightshift-reader-mode-toggle[aria-pressed="true"] { color: var(--lime, #b9f37c); }
+.nightshift-reader-mode-toggle:disabled { opacity: 0.4; cursor: default; }
+.nightshift-reader-mode-toggle:focus-visible { outline: 2px solid var(--lime, #b9f37c); outline-offset: 1px; }

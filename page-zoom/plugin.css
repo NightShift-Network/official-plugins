@@ -1,0 +1,43 @@
+/* Group plugin buttons beside Settings, which stays at the right edge. */
+.topbar:has(.nightshift-plugin-action) .brand { margin-right: auto; }
+.topbar:has(.nightshift-plugin-action) .settings-button { margin-left: 0; }
+
+.nightshift-page-zoom-toggle {
+  width: auto;
+  min-width: 42px;
+  padding: 0 6px;
+  font: 500 11px var(--font, sans-serif);
+}
+
+.nightshift-page-zoom-panel {
+  position: fixed;
+  top: 52px;
+  right: 16px;
+  z-index: 9;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line, #2a2d29);
+  border-radius: 10px;
+  background: var(--panel, #171917);
+  box-shadow: 0 10px 32px #0007;
+}
+
+.nightshift-page-zoom-panel[hidden] { display: none; }
+
+.nightshift-page-zoom-panel button {
+  min-width: 36px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--panel-2, #1c1f1c);
+  color: var(--text, #e9ece6);
+  font: 500 12px var(--font, sans-serif);
+  cursor: pointer;
+}
+
+.nightshift-page-zoom-panel button:hover { color: var(--lime, #b9f37c); }
+.nightshift-page-zoom-panel button[aria-disabled="true"] { opacity: .4; cursor: default; }
+.nightshift-page-zoom-panel button:focus-visible,
+.nightshift-page-zoom-toggle:focus-visible { outline: 2px solid var(--lime, #b9f37c); outline-offset: 1px; }

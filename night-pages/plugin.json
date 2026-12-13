@@ -1,0 +1,9 @@
+{
+  "id": "nightshift-night-pages",
+  "name": "NightShift Night Pages",
+  "description": "Darkens light websites with a color filter, skips pages that are already dark, and supports a list of sites to leave alone.",
+  "version": "1.0.0",
+  "settings": true,
+  "script": "plugin.js",
+  "styles": ["plugin.css"]
+}

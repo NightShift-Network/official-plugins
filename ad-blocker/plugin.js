@@ -30,13 +30,19 @@
     return [...adHosts].some(domain => host === domain || host.endsWith(`.${domain}`));
   }
 
+  // Framed pages have their own Element class, so instanceof checks against
+  // this window's classes always fail for their nodes.
+  function isElement(node) {
+    return node?.nodeType === Node.ELEMENT_NODE;
+  }
+
   function markAd(element) {
-    if (!(element instanceof Element) || element.hasAttribute(pluginMarker)) return;
+    if (!isElement(element) || element.hasAttribute(pluginMarker)) return;
     element.setAttribute(pluginMarker, "true");
   }
 
   function trackFrame(frame) {
-    if (!(frame instanceof HTMLIFrameElement) || frame.dataset.nightshiftAdblockWatched) return;
+    if (!isElement(frame) || frame.localName !== "iframe" || frame.dataset.nightshiftAdblockWatched) return;
     frame.dataset.nightshiftAdblockWatched = "true";
     frame.addEventListener("load", () => {
       try { watchDocument(frame.contentDocument); } catch {}
@@ -45,7 +51,7 @@
   }
 
   function inspectElement(element) {
-    if (!(element instanceof Element)) return;
+    if (!isElement(element)) return;
     if (element.matches("iframe[src]")) {
       try {
         if (isAdHost(new URL(element.getAttribute("src"), element.ownerDocument.baseURI).hostname)) markAd(element);

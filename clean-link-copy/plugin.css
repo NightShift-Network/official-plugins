@@ -1,0 +1,6 @@
+/* Group plugin buttons beside Settings, which stays at the right edge. */
+.topbar:has(.nightshift-plugin-action) .brand { margin-right: auto; }
+.topbar:has(.nightshift-plugin-action) .settings-button { margin-left: 0; }
+
+.nightshift-clean-link-copy-button:disabled { opacity: 0.4; cursor: default; }
+.nightshift-clean-link-copy-button:focus-visible { outline: 2px solid var(--lime, #b9f37c); outline-offset: 1px; }

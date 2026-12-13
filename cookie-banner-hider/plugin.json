@@ -1,0 +1,8 @@
+{
+  "id": "nightshift-cookie-banner-hider",
+  "name": "NightShift Cookie Banner Hider",
+  "description": "Hides cookie consent banners from common consent platforms in accessible proxied pages without answering them, and supports a list of sites to leave alone.",
+  "version": "1.0.0",
+  "settings": true,
+  "script": "plugin.js"
+}

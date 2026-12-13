@@ -21,6 +21,13 @@ body[data-nightshift-theme="ocean"] {
   --text: #e6f0f5;
   --soft: #a5bac5;
   --lime: #75d7d0;
+  --theme-base: #10151b;
+  --theme-shell: #141c23;
+  --theme-surface: #172129;
+  --theme-raised: #1d2a34;
+  --theme-hover: #243640;
+  --theme-border: #2b3b47;
+  --theme-muted: #8fa4af;
   color-scheme: dark;
 }
 
@@ -33,6 +40,13 @@ body[data-nightshift-theme="violet"] {
   --text: #f0eaf5;
   --soft: #b9a9c7;
   --lime: #c8a0f5;
+  --theme-base: #15111b;
+  --theme-shell: #191420;
+  --theme-surface: #1e1827;
+  --theme-raised: #292034;
+  --theme-hover: #362b43;
+  --theme-border: #3b3048;
+  --theme-muted: #a394b1;
   color-scheme: dark;
 }
 
@@ -45,19 +59,231 @@ body[data-nightshift-theme="ember"] {
   --text: #f5ece6;
   --soft: #c7aa99;
   --lime: #ffad73;
+  --theme-base: #19120f;
+  --theme-shell: #1d1511;
+  --theme-surface: #241915;
+  --theme-raised: #302019;
+  --theme-hover: #3d291e;
+  --theme-border: #493126;
+  --theme-muted: #ad9485;
   color-scheme: dark;
 }
 
-body[data-nightshift-theme="ocean"] .tabbar,
-body[data-nightshift-theme="ocean"] .toolbar { background: #141c23; }
-body[data-nightshift-theme="violet"] .tabbar,
-body[data-nightshift-theme="violet"] .toolbar { background: #191420; }
-body[data-nightshift-theme="ember"] .tabbar,
-body[data-nightshift-theme="ember"] .toolbar { background: #1d1511; }
+body[data-nightshift-theme="ocean"],
+body[data-nightshift-theme="violet"],
+body[data-nightshift-theme="ember"] {
+  background: var(--theme-base);
+  color: var(--text);
+}
 
-body[data-nightshift-theme="ocean"] .address-form { background: #1b2730; border-color: #30424e; }
-body[data-nightshift-theme="violet"] .address-form { background: #241c2d; border-color: #40334e; }
-body[data-nightshift-theme="ember"] .address-form { background: #2a1d17; border-color: #4b3428; }
+body[data-nightshift-theme="ocean"] .topbar,
+body[data-nightshift-theme="ocean"] .tabbar,
+body[data-nightshift-theme="ocean"] .toolbar,
+body[data-nightshift-theme="ocean"] .side-rail,
+body[data-nightshift-theme="ocean"] .bottomline,
+body[data-nightshift-theme="ocean"] .bookmarks-bar,
+body[data-nightshift-theme="violet"] .topbar,
+body[data-nightshift-theme="violet"] .tabbar,
+body[data-nightshift-theme="violet"] .toolbar,
+body[data-nightshift-theme="violet"] .side-rail,
+body[data-nightshift-theme="violet"] .bottomline,
+body[data-nightshift-theme="violet"] .bookmarks-bar,
+body[data-nightshift-theme="ember"] .topbar,
+body[data-nightshift-theme="ember"] .tabbar,
+body[data-nightshift-theme="ember"] .toolbar,
+body[data-nightshift-theme="ember"] .side-rail,
+body[data-nightshift-theme="ember"] .bottomline,
+body[data-nightshift-theme="ember"] .bookmarks-bar {
+  background: var(--theme-shell);
+  border-color: var(--theme-border);
+}
+
+body[data-nightshift-theme="ocean"] .home-view,
+body[data-nightshift-theme="ocean"] .internal-page,
+body[data-nightshift-theme="ocean"] .stage,
+body[data-nightshift-theme="violet"] .home-view,
+body[data-nightshift-theme="violet"] .internal-page,
+body[data-nightshift-theme="violet"] .stage,
+body[data-nightshift-theme="ember"] .home-view,
+body[data-nightshift-theme="ember"] .internal-page,
+body[data-nightshift-theme="ember"] .stage {
+  background: radial-gradient(ellipse at 50% 34%, var(--theme-raised), var(--theme-base) 68%);
+}
+
+body[data-nightshift-theme="ocean"] .shortcut,
+body[data-nightshift-theme="ocean"] .internal-row,
+body[data-nightshift-theme="ocean"] .plugin-settings-panel,
+body[data-nightshift-theme="ocean"] .settings-add,
+body[data-nightshift-theme="ocean"] .settings-dialog,
+body[data-nightshift-theme="ocean"] .quick-switcher-dialog,
+body[data-nightshift-theme="ocean"] .address-form,
+body[data-nightshift-theme="ocean"] .hero-search,
+body[data-nightshift-theme="ocean"] .tab.active,
+body[data-nightshift-theme="violet"] .shortcut,
+body[data-nightshift-theme="violet"] .internal-row,
+body[data-nightshift-theme="violet"] .plugin-settings-panel,
+body[data-nightshift-theme="violet"] .settings-add,
+body[data-nightshift-theme="violet"] .settings-dialog,
+body[data-nightshift-theme="violet"] .quick-switcher-dialog,
+body[data-nightshift-theme="violet"] .address-form,
+body[data-nightshift-theme="violet"] .hero-search,
+body[data-nightshift-theme="violet"] .tab.active,
+body[data-nightshift-theme="ember"] .shortcut,
+body[data-nightshift-theme="ember"] .internal-row,
+body[data-nightshift-theme="ember"] .plugin-settings-panel,
+body[data-nightshift-theme="ember"] .settings-add,
+body[data-nightshift-theme="ember"] .settings-dialog,
+body[data-nightshift-theme="ember"] .quick-switcher-dialog,
+body[data-nightshift-theme="ember"] .address-form,
+body[data-nightshift-theme="ember"] .hero-search,
+body[data-nightshift-theme="ember"] .tab.active {
+  background-color: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+body[data-nightshift-theme="ocean"] .shortcut:hover,
+body[data-nightshift-theme="ocean"] .side-tab.active,
+body[data-nightshift-theme="ocean"] .side-tab[aria-pressed="true"],
+body[data-nightshift-theme="violet"] .shortcut:hover,
+body[data-nightshift-theme="violet"] .side-tab.active,
+body[data-nightshift-theme="violet"] .side-tab[aria-pressed="true"],
+body[data-nightshift-theme="ember"] .shortcut:hover,
+body[data-nightshift-theme="ember"] .side-tab.active,
+body[data-nightshift-theme="ember"] .side-tab[aria-pressed="true"] {
+  background-color: var(--theme-hover);
+  border-color: var(--theme-border);
+}
+
+body[data-nightshift-theme="ocean"] .address-form:focus-within,
+body[data-nightshift-theme="ocean"] .hero-search:focus-within,
+body[data-nightshift-theme="violet"] .address-form:focus-within,
+body[data-nightshift-theme="violet"] .hero-search:focus-within,
+body[data-nightshift-theme="ember"] .address-form:focus-within,
+body[data-nightshift-theme="ember"] .hero-search:focus-within {
+  border-color: var(--lime);
+}
+
+body[data-nightshift-theme="ocean"] .shortcut-copy strong,
+body[data-nightshift-theme="ocean"] .internal-row-copy strong,
+body[data-nightshift-theme="ocean"] h1,
+body[data-nightshift-theme="violet"] .shortcut-copy strong,
+body[data-nightshift-theme="violet"] .internal-row-copy strong,
+body[data-nightshift-theme="violet"] h1,
+body[data-nightshift-theme="ember"] .shortcut-copy strong,
+body[data-nightshift-theme="ember"] .internal-row-copy strong,
+body[data-nightshift-theme="ember"] h1 {
+  color: var(--text);
+}
+
+body[data-nightshift-theme="ocean"] .shortcut-copy small,
+body[data-nightshift-theme="ocean"] .internal-row-copy small,
+body[data-nightshift-theme="ocean"] .home-footer,
+body[data-nightshift-theme="ocean"] .home-footer a,
+body[data-nightshift-theme="violet"] .shortcut-copy small,
+body[data-nightshift-theme="violet"] .internal-row-copy small,
+body[data-nightshift-theme="violet"] .home-footer,
+body[data-nightshift-theme="violet"] .home-footer a,
+body[data-nightshift-theme="ember"] .shortcut-copy small,
+body[data-nightshift-theme="ember"] .internal-row-copy small,
+body[data-nightshift-theme="ember"] .home-footer,
+body[data-nightshift-theme="ember"] .home-footer a {
+  color: var(--theme-muted);
+}
+
+body[data-nightshift-theme="ocean"] .heading-rule,
+body[data-nightshift-theme="ocean"] .home-footer,
+body[data-nightshift-theme="violet"] .heading-rule,
+body[data-nightshift-theme="violet"] .home-footer,
+body[data-nightshift-theme="ember"] .heading-rule,
+body[data-nightshift-theme="ember"] .home-footer {
+  border-color: var(--theme-border);
+  background-color: transparent;
+}
+
+body[data-nightshift-theme="ocean"] .tab.active,
+body[data-nightshift-theme="ocean"] .side-tab.active,
+body[data-nightshift-theme="ocean"] .side-tab[aria-pressed="true"],
+body[data-nightshift-theme="violet"] .tab.active,
+body[data-nightshift-theme="violet"] .side-tab.active,
+body[data-nightshift-theme="violet"] .side-tab[aria-pressed="true"],
+body[data-nightshift-theme="ember"] .tab.active,
+body[data-nightshift-theme="ember"] .side-tab.active,
+body[data-nightshift-theme="ember"] .side-tab[aria-pressed="true"] {
+  color: var(--lime);
+}
+
+body[data-nightshift-theme="ocean"] .games-view,
+body[data-nightshift-theme="violet"] .games-view,
+body[data-nightshift-theme="ember"] .games-view {
+  background: radial-gradient(ellipse at 50% 0, var(--theme-raised), var(--theme-base) 72%);
+}
+
+body[data-nightshift-theme="ocean"] .games-close,
+body[data-nightshift-theme="ocean"] .game-card,
+body[data-nightshift-theme="ocean"] .settings-select,
+body[data-nightshift-theme="ocean"] .settings-input,
+body[data-nightshift-theme="ocean"] .quick-switcher-input,
+body[data-nightshift-theme="violet"] .games-close,
+body[data-nightshift-theme="violet"] .game-card,
+body[data-nightshift-theme="violet"] .settings-select,
+body[data-nightshift-theme="violet"] .settings-input,
+body[data-nightshift-theme="violet"] .quick-switcher-input,
+body[data-nightshift-theme="ember"] .games-close,
+body[data-nightshift-theme="ember"] .game-card,
+body[data-nightshift-theme="ember"] .settings-select,
+body[data-nightshift-theme="ember"] .settings-input,
+body[data-nightshift-theme="ember"] .quick-switcher-input {
+  background-color: var(--theme-surface);
+  border-color: var(--theme-border);
+  color: var(--text);
+}
+
+body[data-nightshift-theme="ocean"] .topbar,
+body[data-nightshift-theme="violet"] .topbar,
+body[data-nightshift-theme="ember"] .topbar { color: var(--text); }
+
+body[data-nightshift-theme="ocean"] .search,
+body[data-nightshift-theme="ocean"] .game-card,
+body[data-nightshift-theme="ocean"] .games-pagination button,
+body[data-nightshift-theme="ocean"] .retry-button,
+body[data-nightshift-theme="ocean"] .player,
+body[data-nightshift-theme="ocean"] .player-bar,
+body[data-nightshift-theme="violet"] .search,
+body[data-nightshift-theme="violet"] .game-card,
+body[data-nightshift-theme="violet"] .games-pagination button,
+body[data-nightshift-theme="violet"] .retry-button,
+body[data-nightshift-theme="violet"] .player,
+body[data-nightshift-theme="violet"] .player-bar,
+body[data-nightshift-theme="ember"] .search,
+body[data-nightshift-theme="ember"] .game-card,
+body[data-nightshift-theme="ember"] .games-pagination button,
+body[data-nightshift-theme="ember"] .retry-button,
+body[data-nightshift-theme="ember"] .player,
+body[data-nightshift-theme="ember"] .player-bar {
+  background-color: var(--theme-surface);
+  border-color: var(--theme-border);
+  color: var(--text);
+}
+
+body[data-nightshift-theme="ocean"] .settings-backdrop,
+body[data-nightshift-theme="ocean"] .quick-switcher,
+body[data-nightshift-theme="violet"] .settings-backdrop,
+body[data-nightshift-theme="violet"] .quick-switcher,
+body[data-nightshift-theme="ember"] .settings-backdrop,
+body[data-nightshift-theme="ember"] .quick-switcher {
+  background-color: var(--theme-base);
+}
+
+body[data-nightshift-theme="ocean"] .game-details strong,
+body[data-nightshift-theme="violet"] .game-details strong,
+body[data-nightshift-theme="ember"] .game-details strong { color: var(--text); }
+
+body[data-nightshift-theme="ocean"] .game-card:hover,
+body[data-nightshift-theme="violet"] .game-card:hover,
+body[data-nightshift-theme="ember"] .game-card:hover {
+  border-color: var(--lime);
+  background-color: var(--theme-hover);
+}
 
 body.nightshift-compact .topbar { height: 42px; min-height: 42px; }
 body.nightshift-compact .tabbar { min-height: 36px; }

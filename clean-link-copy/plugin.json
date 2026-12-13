@@ -1,0 +1,8 @@
+{
+  "id": "nightshift-clean-link-copy",
+  "name": "NightShift Clean Link Copy",
+  "description": "Copies the active website's address with common tracking parameters removed.",
+  "version": "1.0.0",
+  "script": "plugin.js",
+  "styles": ["plugin.css"]
+}
