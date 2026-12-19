@@ -1,0 +1,9 @@
+{
+  "id": "nightshift-browser-look",
+  "name": "NightShift Browser Look",
+  "description": "Can restyle NightShift to look like Firefox or Chromium. Off until you choose a style in its settings.",
+  "version": "1.0.0",
+  "settings": true,
+  "script": "plugin.js",
+  "styles": ["plugin.css"]
+}

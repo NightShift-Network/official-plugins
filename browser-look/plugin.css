@@ -1,0 +1,140 @@
+/* Specific enough to win over Interface Customization color themes. */
+html body[data-nightshift-look="firefox"] {
+  --bg: #1c1b22;
+  --panel: #42414d;
+  --panel-2: #35343f;
+  --line: #52515e;
+  --muted: #a9a9b3;
+  --text: #fbfbfe;
+  --soft: #cfcfd8;
+  --lime: #00ddff;
+  --theme-base: #1c1b22;
+  --theme-shell: #2b2a33;
+  --theme-surface: #42414d;
+  --theme-raised: #35343f;
+  --theme-hover: #52515e;
+  --theme-border: #52515e;
+  --theme-muted: #a9a9b3;
+  color-scheme: dark;
+}
+html body[data-nightshift-look="chromium"] {
+  --bg: #202124;
+  --panel: #292a2d;
+  --panel-2: #35363a;
+  --line: #4a4b4f;
+  --muted: #9aa0a6;
+  --text: #e8eaed;
+  --soft: #bdc1c6;
+  --lime: #8ab4f8;
+  --theme-base: #202124;
+  --theme-shell: #35363a;
+  --theme-surface: #292a2d;
+  --theme-raised: #35363a;
+  --theme-hover: #45464a;
+  --theme-border: #4a4b4f;
+  --theme-muted: #9aa0a6;
+  color-scheme: dark;
+}
+html body[data-nightshift-look] {
+  background: var(--bg);
+  color: var(--text);
+}
+html body[data-nightshift-look] .topbar,
+html body[data-nightshift-look] .side-rail,
+html body[data-nightshift-look] .bottomline,
+html body[data-nightshift-look] .bookmarks-bar {
+  background: var(--bg);
+  border-color: var(--line);
+}
+html body[data-nightshift-look="firefox"] .tabbar {
+  background: var(--bg);
+  border-color: transparent;
+  align-items: center;
+  padding-top: 0;
+}
+html body[data-nightshift-look="chromium"] .tabbar {
+  background: var(--bg);
+  border-color: transparent;
+}
+html body[data-nightshift-look] .toolbar {
+  background: var(--theme-shell);
+  border-color: var(--line);
+}
+html body[data-nightshift-look] .home-view,
+html body[data-nightshift-look] .internal-page,
+html body[data-nightshift-look] .stage {
+  background: var(--bg);
+}
+html body[data-nightshift-look="firefox"] .tabs {
+  align-items: center;
+}
+html body[data-nightshift-look="firefox"] .tab {
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+}
+html body[data-nightshift-look="firefox"] .tab.active {
+  background: var(--theme-surface);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+}
+html body[data-nightshift-look="chromium"] .tab {
+  border: 0;
+  border-radius: 10px 10px 0 0;
+}
+html body[data-nightshift-look="chromium"] .tab.active {
+  background: var(--theme-shell);
+  color: var(--text);
+}
+html:not(.fullscreen-mode) body[data-nightshift-look="firefox"] .address-form {
+  border-radius: 6px;
+  background: var(--bg);
+  border-color: transparent;
+}
+html:not(.fullscreen-mode) body[data-nightshift-look="chromium"] .address-form {
+  border-radius: 999px;
+  background: #202124;
+  border-color: transparent;
+}
+html:not(.fullscreen-mode) body[data-nightshift-look] .address-form:focus-within {
+  border-color: var(--lime);
+}
+html body[data-nightshift-look="firefox"] .hero-search {
+  border-radius: 8px;
+}
+html body[data-nightshift-look="chromium"] .hero-search {
+  border-radius: 999px;
+}
+html body[data-nightshift-look="chromium"] .hero-search button {
+  border-radius: 999px;
+}
+html body[data-nightshift-look] .hero-search,
+html body[data-nightshift-look] .shortcut,
+html body[data-nightshift-look] .internal-row,
+html body[data-nightshift-look] .plugin-settings-panel,
+html body[data-nightshift-look] .settings-add,
+html body[data-nightshift-look] .settings-dialog,
+html body[data-nightshift-look] .quick-switcher-dialog,
+html body[data-nightshift-look] .settings-select,
+html body[data-nightshift-look] .settings-input,
+html body[data-nightshift-look] .quick-switcher-input {
+  background-color: var(--theme-surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+html body[data-nightshift-look] .hero-search:focus-within {
+  border-color: var(--lime);
+}
+html body[data-nightshift-look] .hero-search button:hover {
+  background: var(--lime);
+  filter: brightness(1.1);
+}
+html body[data-nightshift-look] h1,
+html body[data-nightshift-look] .shortcut-copy>strong,
+html body[data-nightshift-look] .internal-row-copy>strong {
+  color: var(--text);
+}
+html body[data-nightshift-look] .side-rail>.side-tab.active,
+html body[data-nightshift-look] .side-rail>.side-tab[aria-pressed="true"] {
+  color: var(--lime);
+}
