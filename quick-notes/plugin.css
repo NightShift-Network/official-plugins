@@ -11,7 +11,8 @@
   z-index: 9;
   display: grid;
   gap: 8px;
-  width: min(320px, calc(100vw - 32px));
+  box-sizing: border-box;
+  width: min(calc(var(--nightshift-quick-notes-width, 294px) + 26px), calc(100vw - 32px));
   padding: 12px;
   border: 1px solid var(--line, #2a2d29);
   border-radius: 12px;
@@ -23,7 +24,7 @@
 
 .nightshift-quick-notes-panel textarea {
   width: 100%;
-  height: min(240px, 35vh);
+  height: var(--nightshift-quick-notes-height, min(240px, 35vh));
   padding: 10px;
   border: 1px solid var(--line, #2a2d29);
   border-radius: 8px;
@@ -32,6 +33,20 @@
   font: 13px/1.5 var(--font, sans-serif);
   resize: none;
 }
+
+.nightshift-quick-notes-resize {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-top-left-radius: 12px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(135deg, var(--soft, #a1a69e) 0 1px, transparent 1px 5px, var(--soft, #a1a69e) 5px 6px, transparent 6px 10px, var(--soft, #a1a69e) 10px 11px, transparent 11px);
+  opacity: 0.6;
+}
+.nightshift-quick-notes-resize:hover { opacity: 1; }
 
 .nightshift-quick-notes-actions { display: flex; gap: 6px; }
 

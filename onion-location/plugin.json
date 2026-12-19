@@ -1,0 +1,8 @@
+{
+  "id": "nightshift-onion-location",
+  "name": "NightShift Onion Location",
+  "description": "Shows a header button when the active website advertises a Tor .onion address, and copies that address.",
+  "version": "1.0.0",
+  "script": "plugin.js",
+  "styles": ["plugin.css"]
+}

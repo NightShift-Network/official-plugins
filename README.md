@@ -12,12 +12,13 @@ This store uses an indexed layout. The root `plugin.json` names the store and li
 - **NightShift Reader Mode** — `reader-mode/`
 - **NightShift Cookie Banner Hider** — `cookie-banner-hider/`
 - **NightShift Clean Link Copy** — `clean-link-copy/`
+- **NightShift Onion Location** — `onion-location/`
 
 Interface Customization adds a compact layout toggle and a color theme selector in the plugin's Settings panel at `nightshift://plugins`. The selected theme also applies to the sidebar, homepage, internal pages, and Interactive Entertainment page. See [interface-customization/README.md](interface-customization/README.md) for instructions on developing and checking themes.
 
 Page Zoom resizes website content and remembers a level for each site. Night Pages darkens light websites with a color filter. Quick Notes adds a scratchpad saved on the current device. Each adds a button beside Settings; see [page-zoom/README.md](page-zoom/README.md), [night-pages/README.md](night-pages/README.md), and [quick-notes/README.md](quick-notes/README.md) for storage details and limits.
 
-Reader Mode adds a button beside Settings that shows the active article in a clean, themed reading view. Clean Link Copy adds a button that copies the active address without common tracking parameters. Cookie Banner Hider adds no button; it hides banners from common consent platforms without answering them, and its Settings panel lists sites to leave alone. See [reader-mode/README.md](reader-mode/README.md), [clean-link-copy/README.md](clean-link-copy/README.md), and [cookie-banner-hider/README.md](cookie-banner-hider/README.md).
+Reader Mode adds a button beside Settings that shows the active article in a clean, themed reading view. Clean Link Copy adds a button that copies the active address without common tracking parameters. Onion Location adds a button only on pages that advertise a Tor `.onion` mirror and copies that address. Cookie Banner Hider adds no button; it hides banners from common consent platforms without answering them, and its Settings panel lists sites to leave alone. See [reader-mode/README.md](reader-mode/README.md), [clean-link-copy/README.md](clean-link-copy/README.md), [cookie-banner-hider/README.md](cookie-banner-hider/README.md), and [onion-location/README.md](onion-location/README.md).
 
 Find in page is built into NightShift (Ctrl/Command+F) and does not need a plugin.
 
@@ -33,7 +34,7 @@ Our extension store is organized into modular plugin directories managed by a ce
 * **`README.md`** — The main user-facing store overview, explaining how the catalog is indexed and how to contribute new plugins.
 * **`ad-blocker/`** — Contains the NightShift Ad Blocker implementation, including its manifest, script, stylesheet, and `AD-BLOCKER.md` notes.
 * **`interface-customization/`** — Defines the NightShift Interface Customization tool via `plugin.json`, `plugin.js`, `plugin.css`, and a dedicated `README.md` detailing its compact-layout toggle.
-* **`page-zoom/`**, **`night-pages/`**, **`quick-notes/`**, **`reader-mode/`**, **`clean-link-copy/`** — Each contains a manifest, script, stylesheet, and `README.md` for that plugin.
+* **`page-zoom/`**, **`night-pages/`**, **`quick-notes/`**, **`reader-mode/`**, **`clean-link-copy/`**, **`onion-location/`** — Each contains a manifest, script, stylesheet, and `README.md` for that plugin.
 * **`cookie-banner-hider/`** — Contains a manifest, script, and `README.md`; it injects its page rules from the script and has no stylesheet.
 * **`.gitignore`** — Excludes local environment files, logs, machine-specific files, and optional tool output.
 * **`.gitattributes`** — Ensures consistent text file normalization using LF line endings.

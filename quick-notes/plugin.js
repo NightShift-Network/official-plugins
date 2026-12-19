@@ -2,7 +2,29 @@
   "use strict";
 
   const storageKey = "nightshift-quick-notes";
+  const sizeKey = "nightshift-quick-notes-size";
   const buttonId = "nightshift-quick-notes-toggle";
+  const minSize = { w: 260, h: 120 };
+
+  function maxSize() {
+    return { w: window.innerWidth - 32, h: Math.round(window.innerHeight * 0.75) };
+  }
+
+  function clampSize(size) {
+    const max = maxSize();
+    return {
+      w: Math.round(Math.min(Math.max(size.w, minSize.w), Math.max(max.w, minSize.w))),
+      h: Math.round(Math.min(Math.max(size.h, minSize.h), Math.max(max.h, minSize.h))),
+    };
+  }
+
+  function loadSize() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(sizeKey));
+      if (Number.isFinite(saved?.w) && Number.isFinite(saved?.h)) return saved;
+    } catch {}
+    return null;
+  }
 
   // Proxied frames live at /~/sj/<controller>/<frame>/<encoded URL>.
   function currentPage() {
@@ -96,6 +118,82 @@
       input.focus();
     });
 
+    // Size is applied through CSS variables so the stylesheet keeps its defaults.
+    let size = loadSize();
+    let expandAction;
+    function applySize() {
+      if (expandAction) expandAction.textContent = isExpanded() ? "Shrink" : "Expand";
+      if (!size) {
+        panel.style.removeProperty("--nightshift-quick-notes-width");
+        panel.style.removeProperty("--nightshift-quick-notes-height");
+        return;
+      }
+      const clamped = clampSize(size);
+      panel.style.setProperty("--nightshift-quick-notes-width", `${clamped.w}px`);
+      panel.style.setProperty("--nightshift-quick-notes-height", `${clamped.h}px`);
+    }
+    function saveSize() {
+      try {
+        if (size) localStorage.setItem(sizeKey, JSON.stringify(size));
+        else localStorage.removeItem(sizeKey);
+      } catch {}
+    }
+    function currentSize() {
+      return { w: panel.offsetWidth - 26, h: input.offsetHeight };
+    }
+
+    const handle = document.createElement("div");
+    handle.className = "nightshift-quick-notes-resize";
+    handle.setAttribute("role", "separator");
+    handle.setAttribute("aria-label", "Resize notes. Drag, or use arrow keys.");
+    handle.tabIndex = 0;
+    handle.title = "Drag to resize (double-click to reset)";
+    handle.addEventListener("pointerdown", event => {
+      event.preventDefault();
+      handle.setPointerCapture(event.pointerId);
+      const start = { x: event.clientX, y: event.clientY, ...currentSize() };
+      const move = e => {
+        // The panel is anchored bottom-right, so dragging up/left grows it.
+        size = clampSize({ w: start.w + (start.x - e.clientX), h: start.h + (start.y - e.clientY) });
+        applySize();
+      };
+      const end = () => {
+        handle.removeEventListener("pointermove", move);
+        handle.removeEventListener("pointerup", end);
+        handle.removeEventListener("pointercancel", end);
+        saveSize();
+      };
+      handle.addEventListener("pointermove", move);
+      handle.addEventListener("pointerup", end);
+      handle.addEventListener("pointercancel", end);
+    });
+    handle.addEventListener("keydown", event => {
+      const step = event.shiftKey ? 80 : 20;
+      const delta = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[event.key];
+      if (!delta) return;
+      event.preventDefault();
+      const now = currentSize();
+      size = clampSize({ w: now.w + delta[0], h: now.h + delta[1] });
+      applySize();
+      saveSize();
+    });
+    function resetSize() {
+      size = null;
+      applySize();
+      saveSize();
+    }
+    handle.addEventListener("dblclick", resetSize);
+
+    const isExpanded = () => size?.w === 640 && size?.h === 480;
+    addAction("Expand", () => {
+      size = isExpanded() ? null : { w: 640, h: 480 };
+      applySize();
+      saveSize();
+    });
+    expandAction = actions.lastElementChild;
+    window.addEventListener("resize", applySize);
+    applySize();
+
     function setOpen(open) {
       panel.hidden = !open;
       button.setAttribute("aria-expanded", String(open));
@@ -110,7 +208,7 @@
       if (event.key === storageKey || event.key === null) input.value = event.newValue || "";
     });
 
-    panel.append(input, actions, status);
+    panel.append(handle, input, actions, status);
     settingsButton.before(button);
     document.body.append(panel);
   }
