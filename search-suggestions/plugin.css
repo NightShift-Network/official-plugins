@@ -1,0 +1,34 @@
+#nightshift-suggestions {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line, #2a2d29);
+  border-radius: 12px;
+  background: var(--panel, #171917);
+  color: var(--text, #e9ece6);
+  font: 13px var(--font, sans-serif);
+  text-align: left;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+}
+
+#nightshift-suggestions[hidden] {
+  display: none;
+}
+
+#nightshift-suggestions [role="option"] {
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#nightshift-suggestions [role="option"]:hover,
+#nightshift-suggestions [aria-selected="true"] {
+  background: var(--panel-2, #1c1f1c);
+  color: var(--lime, #b9f37c);
+}

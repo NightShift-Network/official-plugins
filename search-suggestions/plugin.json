@@ -1,0 +1,8 @@
+{
+  "id": "nightshift-search-suggestions",
+  "name": "NightShift Search Suggestions",
+  "description": "Suggests searches as you type. What you type as a search is sent to DuckDuckGo through your NightShift server.",
+  "version": "1.0.0",
+  "script": "plugin.js",
+  "styles": ["plugin.css"]
+}

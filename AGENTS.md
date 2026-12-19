@@ -8,7 +8,7 @@ These instructions apply to the `nightshift-official` plugin store and its desce
 - `ad-blocker/` contains the NightShift Ad Blocker manifest, script, stylesheet, and `AD-BLOCKER.md` implementation notes.
 - `interface-customization/plugin.json`, `plugin.js`, and `plugin.css` define NightShift Interface Customization.
 - `interface-customization/README.md` describes its compact-layout toggle and current availability.
-- `page-zoom/`, `night-pages/`, `quick-notes/`, `reader-mode/`, `clean-link-copy/`, and `onion-location/` each contain a manifest, `plugin.js`, `plugin.css`, and `README.md`.
+- `page-zoom/`, `night-pages/`, `quick-notes/`, `reader-mode/`, `clean-link-copy/`, `onion-location/`, and `search-suggestions/` each contain a manifest, `plugin.js`, `plugin.css`, and `README.md`.
 - `cookie-banner-hider/` contains a manifest, `plugin.js`, and `README.md`. Keep its selectors limited to consent-platform IDs and classes, and list each platform in its README, as with ad blocker selectors.
 - `README.md` is the user-facing store overview and explains the indexed layout and how to add a plugin.
 - `.gitignore` excludes local machine files, logs, environment files, and optional tool output.
@@ -25,6 +25,7 @@ Do not edit NightShift source or setup configuration from this store. If loader 
 ## Plugin behavior and safety
 
 - Keep the ad blocker conservative and cosmetic. It does not perform network request filtering; document any new selectors, host rules, and likely page impact.
+- Search Suggestions is the only plugin that sends typed text off the device (through `/api/suggest` to DuckDuckGo). Never send input that looks like an address, and keep its README's privacy notes accurate.
 - Keep interface changes additive. Do not cover, move, disable, or intercept address, navigation, tab, fullscreen, or Settings controls.
 - Plugin scripts run in the NightShift page with its browser permissions. Treat new scripts and external dependencies as trusted-code changes; avoid adding dependencies unless essential.
 - Preserve local preference keys and avoid overwriting unrelated browser storage.
